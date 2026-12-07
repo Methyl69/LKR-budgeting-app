@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LKR Budget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LKR Budget</h1>
+      <div class="month">
+        <button id="prev" aria-label="Previous month">&lsaquo;</button>
+        <span id="monthLabel"></span>
+        <button id="next" aria-label="Next month">&rsaquo;</button>
+      </div>
+      <div class="actions">
+        <label class="btn" tabindex="0">Import CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button id="export" class="btn" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <p id="status" role="status"></p>
+    <section id="summary" class="summary" aria-label="Month summary"></section>
+
+    <section>
+      <h2>Budgets</h2>
+      <div id="budgets"></div>
+    </section>
+
+    <section>
+      <h2>Spending, last six months</h2>
+      <div id="trend"></div>
+    </section>
+
+    <section>
+      <h2>Add a transaction</h2>
+      <form id="addForm" class="add">
+        <input id="fDate" type="date" required aria-label="Date">
+        <input id="fDesc" type="text" placeholder="Description" required aria-label="Description">
+        <input id="fAmt" type="number" min="0.01" step="0.01" placeholder="Amount (Rs)" required aria-label="Amount">
+        <select id="fType" aria-label="Type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <select id="fCat" aria-label="Category"></select>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Transactions</h2>
+      <div id="txs"></div>
+    </section>
+
+    <footer>Data stays in this browser. Nothing is uploaded.</footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
