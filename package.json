@@ -1,0 +1,12 @@
+{
+  "name": "lkr-budget",
+  "version": "1.0.0",
+  "description": "Offline-first personal budgeting app for Sri Lankan rupees. Import bank CSVs, auto-categorise, track budgets.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}
